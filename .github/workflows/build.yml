@@ -20,7 +20,7 @@ jobs:
           curl -fL --retry 3 -o /tmp/neronet.tar.gz "https://github.com/RinkaSK/NeroNet/releases/download/v2.3.1/NeroNet-2.3.1-linux-x64-with-node.tar.gz"
           tar -xzf /tmp/neronet.tar.gz
           mv NeroNet-2.3.1-linux-x64-with-node NeroNet
-          curl -fL --retry 3 -o qq.deb "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/94678ac2/QQ_3.2.36_261202_amd64_01.deb"
+          curl -fL --retry 3 -o qq.deb "https://github.com/a1515333102/QQ-Releases/releases/download/9.9.38%2B3.2.36/QQ_3.2.36_261202_amd64_01.deb"
           echo "a294bfa86aa1c660734a061301ee3fe39b3349d707cd27f7bbaf0cb3d6621ec9  qq.deb" | sha256sum -c -
 
       - name: Set up Docker Buildx
