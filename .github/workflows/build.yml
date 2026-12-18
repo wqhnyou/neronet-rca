@@ -48,4 +48,4 @@ jobs:
           file: Dockerfile.rca
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/wqhnyou/neronet:2.3.1-rca
+          tags: ghcr.io/wqhnyou/neronet:2.3.1-rca2
