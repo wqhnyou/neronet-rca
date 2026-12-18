@@ -33,10 +33,19 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push
+      - name: Build and push official 2.3.1
         uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64
           push: true
           tags: ghcr.io/wqhnyou/neronet:2.3.1
+
+      - name: Build and push RCA variant
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.rca
+          platforms: linux/amd64
+          push: true
+          tags: ghcr.io/wqhnyou/neronet:2.3.1-rca
