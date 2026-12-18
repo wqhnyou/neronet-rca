@@ -1,0 +1,6 @@
+FROM ghcr.io/wqhnyou/neronet:2.3.1
+USER root
+COPY rca-entrypoint.sh /usr/local/bin/rca-entrypoint.sh
+RUN chmod 755 /usr/local/bin/rca-entrypoint.sh
+USER neronet
+ENTRYPOINT ["/usr/local/bin/rca-entrypoint.sh"]
