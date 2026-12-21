@@ -20,6 +20,8 @@ jobs:
           curl -fL --retry 3 -o /tmp/neronet.tar.gz "https://github.com/RinkaSK/NeroNet/releases/download/v2.3.2/NeroNet-2.3.2-linux-x64-with-node.tar.gz"
           tar -xzf /tmp/neronet.tar.gz
           mv NeroNet-2.3.2-linux-x64-with-node NeroNet
+          sed -i 's/PROBE_SILENT_MS = 75e3;/PROBE_SILENT_MS = 300e3;/' NeroNet/app/index.mjs
+          grep -q 'PROBE_SILENT_MS = 300e3;' NeroNet/app/index.mjs
           curl -fL --retry 3 -o qq.deb "https://github.com/a1515333102/QQ-Releases/releases/download/9.9.38%2B3.2.36/QQ_3.2.36_261202_amd64_01.deb"
           echo "a294bfa86aa1c660734a061301ee3fe39b3349d707cd27f7bbaf0cb3d6621ec9  qq.deb" | sha256sum -c -
 
@@ -33,13 +35,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push official 2.3.2
+      - name: Build and push official 2.3.2-r2
         uses: docker/build-push-action@v6
         with:
           context: .
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/wqhnyou/neronet:2.3.2
+          tags: ghcr.io/wqhnyou/neronet:2.3.2-r2
 
       - name: Build and push RCA variant
         uses: docker/build-push-action@v6
@@ -48,4 +50,4 @@ jobs:
           file: Dockerfile.rca
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/wqhnyou/neronet:2.3.2-rca1
+          tags: ghcr.io/wqhnyou/neronet:2.3.2-rca2

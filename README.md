@@ -1,2 +1,2 @@
-# neronet-rca
-NeroNet 2.3.2 官方 Dockerfile 构建，供雨云 RCA 使用
+NeroNet 2.3.2 官方 Dockerfile 构建，供雨云 RCA 使用。
+探活超时已由 75 秒调整为 300 秒，避免慢速启动完成登录后被误判组件无响应。
